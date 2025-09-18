@@ -22674,3 +22674,100 @@ werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'poll_c
 2025-09-18 11:25:28,137 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS99-Y&sid=qUDIk_aEgrncX6C7AAK5 HTTP/1.1" 200 -
 2025-09-18 11:25:28,184 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS99_W&sid=qUDIk_aEgrncX6C7AAK5 HTTP/1.1" 200 -
 2025-09-18 11:25:28,234 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS9A0E&sid=qUDIk_aEgrncX6C7AAK5 HTTP/1.1" 200 -
+2025-09-18 11:25:39,214 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:39] "GET /register HTTP/1.1" 200 -
+2025-09-18 11:25:39,506 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:39] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-18 11:25:48,027 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:25:48,029 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET /socket.io/?EIO=4&transport=websocket&sid=4_eMid1mRUj4EPInAAK1 HTTP/1.1" 200 -
+2025-09-18 11:25:48,088 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET / HTTP/1.1" 200 -
+2025-09-18 11:25:48,145 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET /socket.io/?EIO=4&transport=polling&t=PbS9FEn HTTP/1.1" 200 -
+2025-09-18 11:25:48,181 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:25:48,183 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "POST /socket.io/?EIO=4&transport=polling&t=PbS9FFN&sid=eQ1tmZ5GKNeOf98NAAK7 HTTP/1.1" 200 -
+2025-09-18 11:25:48,187 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET /socket.io/?EIO=4&transport=polling&t=PbS9FFP&sid=eQ1tmZ5GKNeOf98NAAK7 HTTP/1.1" 200 -
+2025-09-18 11:25:48,221 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET /socket.io/?EIO=4&transport=polling&t=PbS9FG1&sid=eQ1tmZ5GKNeOf98NAAK7 HTTP/1.1" 200 -
+2025-09-18 11:25:48,256 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:48] "GET /socket.io/?EIO=4&transport=polling&t=PbS9FGb&sid=eQ1tmZ5GKNeOf98NAAK7 HTTP/1.1" 200 -
+2025-09-18 11:25:53,647 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:25:53,649 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:53] "GET /socket.io/?EIO=4&transport=websocket&sid=TqN5gvI-bfQODfBcAAK3 HTTP/1.1" 200 -
+2025-09-18 11:25:53,680 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:53] "GET / HTTP/1.1" 200 -
+2025-09-18 11:25:53,795 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:53] "GET /socket.io/?EIO=4&transport=polling&t=PbS9GE8 HTTP/1.1" 200 -
+2025-09-18 11:25:53,999 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:25:54,001 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:54] "POST /socket.io/?EIO=4&transport=polling&t=PbS9GHC&sid=jDHmNAGTz3rYo1tnAAK9 HTTP/1.1" 200 -
+2025-09-18 11:25:54,002 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:54] "GET /socket.io/?EIO=4&transport=polling&t=PbS9GHE&sid=jDHmNAGTz3rYo1tnAAK9 HTTP/1.1" 200 -
+2025-09-18 11:25:58,043 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:25:58,044 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET /socket.io/?EIO=4&transport=websocket&sid=qUDIk_aEgrncX6C7AAK5 HTTP/1.1" 200 -
+2025-09-18 11:25:58,119 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET / HTTP/1.1" 200 -
+2025-09-18 11:25:58,306 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET /socket.io/?EIO=4&transport=polling&t=PbS9HLq HTTP/1.1" 200 -
+2025-09-18 11:25:58,381 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:25:58,383 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "POST /socket.io/?EIO=4&transport=polling&t=PbS9HM_&sid=x1Mr0DDfe5lFxnmmAAK_ HTTP/1.1" 200 -
+2025-09-18 11:25:58,386 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET /socket.io/?EIO=4&transport=polling&t=PbS9HN3&sid=x1Mr0DDfe5lFxnmmAAK_ HTTP/1.1" 200 -
+2025-09-18 11:25:58,472 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET /socket.io/?EIO=4&transport=polling&t=PbS9HOQ&sid=x1Mr0DDfe5lFxnmmAAK_ HTTP/1.1" 200 -
+2025-09-18 11:25:58,531 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:25:58] "GET /socket.io/?EIO=4&transport=polling&t=PbS9HPY&sid=x1Mr0DDfe5lFxnmmAAK_ HTTP/1.1" 200 -
+2025-09-18 11:26:06,042 - __main__ - INFO - Registration initiated for Helene Lunde, waiting for card scan...
+2025-09-18 11:26:06,044 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:06] "[32mPOST /register HTTP/1.1[0m" 302 -
+2025-09-18 11:26:06,079 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:06] "GET /registration_wait HTTP/1.1" 200 -
+2025-09-18 11:26:06,643 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:06] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:07,138 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:07] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:07,641 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:07] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:08,143 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:08] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:08,638 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:08] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:09,142 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:09] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:09,646 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:09] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:10,103 - __main__ - INFO - Card read: 0343996951
+2025-09-18 11:26:10,103 - __main__ - INFO - Card detected: 0343996951
+2025-09-18 11:26:10,126 - __main__ - INFO - registration active
+2025-09-18 11:26:10,127 - __main__ - INFO - Registering new user: Helene Lunde (Card: 0343996951)
+2025-09-18 11:26:10,128 - __main__ - INFO - User registration complete: Helene Lunde (Card: 0343996951), MP3: None
+2025-09-18 11:26:10,152 - __main__ - INFO - User registration completed: Helene Lunde (Card: 0343996951)
+2025-09-18 11:26:10,153 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "GET /registration_status HTTP/1.1" 200 -
+2025-09-18 11:26:10,194 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "GET / HTTP/1.1" 200 -
+2025-09-18 11:26:10,283 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "GET /socket.io/?EIO=4&transport=polling&t=PbS9KHN HTTP/1.1" 200 -
+2025-09-18 11:26:10,315 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:26:10,316 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "POST /socket.io/?EIO=4&transport=polling&t=PbS9KHr&sid=Ifb0s0dKZ_jn1gZPAALB HTTP/1.1" 200 -
+2025-09-18 11:26:10,318 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "GET /socket.io/?EIO=4&transport=polling&t=PbS9KHt&sid=Ifb0s0dKZ_jn1gZPAALB HTTP/1.1" 200 -
+2025-09-18 11:26:10,405 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:10] "GET /socket.io/?EIO=4&transport=polling&t=PbS9KIP&sid=Ifb0s0dKZ_jn1gZPAALB HTTP/1.1" 200 -
+2025-09-18 11:26:19,023 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:26:19,023 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET /socket.io/?EIO=4&transport=websocket&sid=eQ1tmZ5GKNeOf98NAAK7 HTTP/1.1" 200 -
+2025-09-18 11:26:19,053 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET / HTTP/1.1" 200 -
+2025-09-18 11:26:19,108 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Moh HTTP/1.1" 200 -
+2025-09-18 11:26:19,148 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:26:19,150 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "POST /socket.io/?EIO=4&transport=polling&t=PbS9MpJ&sid=0k8GPMf7jIEJamChAALD HTTP/1.1" 200 -
+2025-09-18 11:26:19,151 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET /socket.io/?EIO=4&transport=polling&t=PbS9MpJ.0&sid=0k8GPMf7jIEJamChAALD HTTP/1.1" 200 -
+2025-09-18 11:26:19,263 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Mpr&sid=0k8GPMf7jIEJamChAALD HTTP/1.1" 200 -
+2025-09-18 11:26:19,293 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:19] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Mrb&sid=0k8GPMf7jIEJamChAALD HTTP/1.1" 200 -
+2025-09-18 11:26:23,997 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:26:23,998 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:23] "GET /socket.io/?EIO=4&transport=websocket&sid=jDHmNAGTz3rYo1tnAAK9 HTTP/1.1" 200 -
+2025-09-18 11:26:24,019 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "GET / HTTP/1.1" 200 -
+2025-09-18 11:26:24,121 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Ne0 HTTP/1.1" 200 -
+2025-09-18 11:26:24,306 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:26:24,308 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "POST /socket.io/?EIO=4&transport=polling&t=PbS9Ngn&sid=RTDYCz7qjKS6gIMeAALF HTTP/1.1" 200 -
+2025-09-18 11:26:24,309 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Ngo&sid=RTDYCz7qjKS6gIMeAALF HTTP/1.1" 200 -
+2025-09-18 11:26:24,454 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "GET /socket.io/?EIO=4&transport=polling&t=PbS9NhW&sid=RTDYCz7qjKS6gIMeAALF HTTP/1.1" 200 -
+2025-09-18 11:26:24,490 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:24] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Njo&sid=RTDYCz7qjKS6gIMeAALF HTTP/1.1" 200 -
+2025-09-18 11:26:28,286 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:26:28,286 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET /socket.io/?EIO=4&transport=websocket&sid=x1Mr0DDfe5lFxnmmAAK_ HTTP/1.1" 200 -
+2025-09-18 11:26:28,311 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET / HTTP/1.1" 200 -
+2025-09-18 11:26:28,512 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Ojf HTTP/1.1" 200 -
+2025-09-18 11:26:28,576 - __main__ - INFO - Client connected to WebSocket
+2025-09-18 11:26:28,578 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "POST /socket.io/?EIO=4&transport=polling&t=PbS9Ok-&sid=ecVI10qeGoKhhM2hAALH HTTP/1.1" 200 -
+2025-09-18 11:26:28,580 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Ol3&sid=ecVI10qeGoKhhM2hAALH HTTP/1.1" 200 -
+2025-09-18 11:26:28,651 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS9Ol_&sid=ecVI10qeGoKhhM2hAALH HTTP/1.1" 200 -
+2025-09-18 11:26:28,731 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:28] "GET /socket.io/?EIO=4&transport=polling&t=PbS9OnH&sid=ecVI10qeGoKhhM2hAALH HTTP/1.1" 200 -
+2025-09-18 11:26:32,838 - __main__ - INFO - Card read: 0343996951
+2025-09-18 11:26:32,838 - __main__ - INFO - Card detected: 0343996951
+2025-09-18 11:26:32,839 - __main__ - INFO - Known user Helene Lunde, waiting for button press...
+2025-09-18 11:26:32,868 - __main__ - INFO - Waiting for button press (timeout: 5.0s)
+2025-09-18 11:26:33,769 - __main__ - INFO - Coffee button pressed
+2025-09-18 11:26:33,970 - __main__ - INFO - clearing led strip
+2025-09-18 11:26:33,974 - __main__ - INFO - lighting it up
+2025-09-18 11:26:33,975 - __main__ - INFO - Action recorded: Helene Lunde - coffee
+2025-09-18 11:26:33,985 - __main__ - INFO - Action recorded: Helene Lunde - coffee
+2025-09-18 11:26:33,985 - __main__ - INFO - Broadcasting action: Helene Lunde - coffee
+2025-09-18 11:26:40,069 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,179 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,189 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,224 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,412 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,449 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,810 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:40,845 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:40] "GET /api/leaderboards HTTP/1.1" 200 -
+2025-09-18 11:26:46,201 - __main__ - INFO - Client disconnected from WebSocket
+2025-09-18 11:26:46,202 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 11:26:46] "GET /socket.io/?EIO=4&transport=websocket&sid=Ifb0s0dKZ_jn1gZPAALB HTTP/1.1" 200 -
