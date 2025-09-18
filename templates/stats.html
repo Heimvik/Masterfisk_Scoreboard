@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Statistikk - RFID Scoreboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-chart-bar"></i> Statistikk</h2>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card stats-card">
+            <div class="card-body">
+                <span class="stats-number">{{ total_users }}</span>
+                <div class="stats-label">Registrerte Brukere</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stats-card">
+            <div class="card-body">
+                <span class="stats-number">{{ total_actions }}</span>
+                <div class="stats-label">Totale Handlinger</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stats-card">
+            <div class="card-body">
+                <span class="stats-number">{{ current_attendance }}</span>
+                <div class="stats-label">For Øyeblikket Inne</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stats-card">
+            <div class="card-body">
+                <span class="stats-number">{{ recent_actions|length }}</span>
+                <div class="stats-label">Nylige Handlinger</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-history"></i> Nylige Handlinger</h4>
+            </div>
+            <div class="card-body">
+                {% if recent_actions %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Bruker</th>
+                                    <th>Handling</th>
+                                    <th>Tidspunkt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for action in recent_actions %}
+                                <tr>
+                                    <td>
+                                        <i class="fas fa-user"></i>
+                                        {{ action.user_name }}
+                                    </td>
+                                    <td>
+                                        {% if action.action_type == 'checkin' %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-sign-in-alt"></i> Oppmøte
+                                            </span>
+                                        {% elif action.action_type == 'coffee' %}
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-coffee"></i> Kaffe
+                                            </span>
+                                        {% elif action.action_type == 'dishwasher' %}
+                                            <span class="badge bg-info">
+                                                <i class="fas fa-utensils"></i> Oppvaskmaskin
+                                            </span>
+                                        {% elif action.action_type == 'checkout' %}
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-sign-out-alt"></i> Utsjekking
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ action.timestamp.strftime('%d.%m.%Y %H:%M') }}
+                                        </small>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Ingen handlinger registrert ennå</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-custom btn-lg" style="background: var(--primary);">
+            <i class="fas fa-home"></i> Tilbake til Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

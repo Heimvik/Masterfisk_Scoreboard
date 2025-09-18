@@ -1,0 +1,42 @@
+# RFID Scoreboard Flask Application# RFID Scoreboard Application Requirements
+
+# All dependencies are provided by the system packages installed# Core dependencies for the sophisticated scoreboard system
+
+
+
+# Core Python modules used (all built-in or system packages):# No external dependencies required!
+
+# - flask (web framework)# This application uses only Python standard library modules:
+
+# - json (data persistence)# - tkinter (GUI)
+
+# - datetime (time handling)# - json (data persistence) 
+
+# - threading (RFID background processing)# - threading (RFID reader handling)
+
+# - logging (application logging)# - datetime (time tracking)
+
+# - queue (event handling)# - logging (system monitoring)
+
+# - dataclasses (data models)# - queue (event communication)
+
+# - collections (defaultdict)# - select/termios (terminal input handling)
+
+# - typing (type hints)
+
+# - select, termios, tty (RFID input handling)# Note: tkinter should be available on most Python installations
+
+# - subprocess (sound playback)# If tkinter is missing on your system, install it with:
+
+# - os, sys (system operations)# sudo apt-get install python3-tk  # Ubuntu/Debian
+
+# - re (regex for card parsing)# sudo yum install tkinter         # CentOS/RHEL
+
+# sudo pacman -S tk                # Arch Linux
+# External resources (loaded via CDN in templates):
+# - Bootstrap 5.1.3 (UI framework)
+# - Font Awesome 6.0.0 (icons)
+# - jQuery 3.6.0 (JavaScript utilities)
+# - Google Fonts Inter (typography)
+
+# No additional pip packages required!

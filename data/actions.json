@@ -1,0 +1,87 @@
+[
+  {
+    "user_id": "0396727832",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T01:17:52.723606"
+  },
+  {
+    "user_id": "0396727832",
+    "action_type": "checkout",
+    "timestamp": "2025-09-18T01:18:02.756082"
+  },
+  {
+    "user_id": "0410617011",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T01:19:05.218078"
+  },
+  {
+    "user_id": "0410617011",
+    "action_type": "checkout",
+    "timestamp": "2025-09-18T01:19:11.169460"
+  },
+  {
+    "user_id": "0396727832",
+    "action_type": "dishwasher",
+    "timestamp": "2025-09-18T01:22:41.008785"
+  },
+  {
+    "user_id": "0351536824",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T08:26:25.193933"
+  },
+  {
+    "user_id": "0343034099",
+    "action_type": "coffee",
+    "timestamp": "2025-09-18T08:57:55.261109"
+  },
+  {
+    "user_id": "0344005960",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T09:06:30.711476"
+  },
+  {
+    "user_id": "0343034099",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T09:06:35.480719"
+  },
+  {
+    "user_id": "0325130112",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T09:20:37.150792"
+  },
+  {
+    "user_id": "0351534572",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T09:21:10.573092"
+  },
+  {
+    "user_id": "0351531673",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T09:32:28.141498"
+  },
+  {
+    "user_id": "0396712269",
+    "action_type": "coffee",
+    "timestamp": "2025-09-18T09:56:37.585485"
+  },
+  {
+    "user_id": "0396712269",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T10:01:50.974745"
+  },
+  {
+    "user_id": "0410617011",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T10:02:02.294099"
+  },
+  {
+    "user_id": "0396679772",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T10:03:07.379622"
+  },
+  {
+    "user_id": "0317066604",
+    "action_type": "checkin",
+    "timestamp": "2025-09-18T10:06:51.553497"
+  }
+]

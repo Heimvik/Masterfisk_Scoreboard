@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}Registrer Bruker{% endblock %}
+
+{% block extra_css %}
+<style>
+    .registration-card {
+        max-width: 500px;
+        margin: 2rem auto;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .waiting-state {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+    
+    .countdown {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #ff6b6b;
+        margin: 1rem 0;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        background-color: #ffffff;
+        color: #495057;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        background-color: #ffffff;
+    }
+    
+    .form-text {
+        color: #f8f9fa !important;
+        font-weight: 500;
+    }
+    
+    .alert-info {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-color: #667eea;
+        color: #495057;
+    }
+    
+    .alert-warning {
+        background-color: rgba(255, 193, 7, 0.15);
+        border-color: #ffc107;
+        color: #ffffff;
+        font-weight: 600;
+    }
+    
+    .btn-register {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        color: white;
+        width: 100%;
+        transition: transform 0.2s ease;
+    }
+    
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-cancel {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        color: white;
+        width: 100%;
+        margin-top: 1rem;
+        transition: transform 0.2s ease;
+    }
+    
+    .btn-cancel:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    }
+    
+    .upload-area {
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-color: rgba(255, 255, 255, 0.95);
+        color: #495057;
+    }
+    
+    .upload-area:hover {
+        border-color: #667eea;
+        background-color: rgba(248, 249, 255, 0.95);
+    }
+    
+    .upload-area i {
+        font-size: 3rem;
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+    
+    .text-muted {
+        color: #f8f9fa !important;
+        font-weight: 500;
+    }
+    
+    .instructions {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #28a745;
+        color: #495057;
+    }
+    
+    .instructions h5 {
+        color: #495057;
+        font-weight: 600;
+    }
+    
+    .scan-instructions {
+        background: rgba(255, 243, 205, 0.95);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #ffc107;
+        text-align: center;
+        color: #495057;
+    }
+    
+    .scan-instructions h4 {
+        color: #495057;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="registration-card">
+    {% if waiting %}
+    <!-- Waiting for card scan -->
+    <div class="card-header waiting-state">
+        <h2><i class="fas fa-id-card"></i> Skann RFID Kort</h2>
+        <p class="mb-0">Venter på kort for {{ name }}</p>
+    </div>
+    <div class="card-body text-center">
+        <div class="scan-instructions">
+            <h4><i class="fas fa-clock"></i> Skann kortet ditt nå!</h4>
+            <div class="countdown" id="countdown">{{ time_left }}</div>
+            <p class="mb-0">sekunder igjen</p>
+        </div>
+        <a href="{{ url_for('cancel_registration') }}" class="btn btn-cancel">
+            <i class="fas fa-times"></i> Avbryt Registrering
+        </a>
+    </div>
+    
+    <script>
+        let timeLeft = {{ time_left }};
+        const countdownEl = document.getElementById('countdown');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            countdownEl.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                window.location.href = "{{ url_for('register') }}";
+            }
+        }, 1000);
+        
+        // Check for registration completion
+        const checkCompletion = setInterval(() => {
+            fetch('{{ url_for("index") }}')
+                .then(response => response.text())
+                .then(html => {
+                    // If no longer waiting, redirect to home
+                    if (!html.includes('registration_status')) {
+                        clearInterval(checkCompletion);
+                        window.location.href = "{{ url_for('index') }}";
+                    }
+                });
+        }, 1000);
+    </script>
+    
+    {% else %}
+    <!-- Registration form -->
+    <div class="card-header">
+        <h2><i class="fas fa-user-plus"></i> Registrer Ny Bruker</h2>
+        <p class="mb-0">Fyll ut informasjonen under</p>
+    </div>
+    <div class="card-body">
+        <div class="instructions">
+            <h5><i class="fas fa-info-circle"></i> Slik registrerer du deg:</h5>
+            <ol class="mb-0">
+                <li>Fyll inn navnet ditt</li>
+                <li>Last opp en lydfil (valgfritt)</li>
+                <li>Klikk "Registrer"</li>
+                <li>Skann RFID-kortet ditt innen 10 sekunder</li>
+            </ol>
+        </div>
+        
+                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate id="registrationForm">
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="name" class="form-label">
+                        <i class="fas fa-user me-2"></i>Navn
+                    </label>
+                    <input type="text" class="form-control form-control-lg" id="name" name="name" 
+                           placeholder="Skriv inn ditt navn" required maxlength="50">
+                    <div class="invalid-feedback">
+                        Vennligst skriv inn et gyldig navn (minst 2 bokstaver).
+                    </div>
+                </div>
+                
+                <div class="col-12">
+                    <label for="audio_file" class="form-label">
+                        <i class="fas fa-music me-2"></i>Personlig lyd (valgfritt)
+                    </label>
+                    <input type="file" class="form-control form-control-lg" id="audio_file" name="audio_file" 
+                           accept=".mp3,.wav" onchange="showFileInfo(this)">
+                    <div class="form-text">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Støttede formater: MP3, WAV (maks 16MB)
+                    </div>
+                    <div id="file-info" class="mt-2" style="display: none;">
+                        <div class="alert alert-info">
+                            <i class="fas fa-file-audio me-2"></i>
+                            <span id="file-name"></span> (<span id="file-size"></span>)
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Progress Bar -->
+                    <div id="upload-progress" class="mt-3" style="display: none;">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-upload me-2 text-primary"></i>
+                            <span>Laster opp lydfil...</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 0%" id="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+                        <i class="fas fa-user-plus me-2"></i>Registrer bruker
+                    </button>
+                    <div id="submit-loading" style="display: none;">
+                        <button class="btn btn-primary btn-lg px-5" disabled>
+                            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            Behandler...
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        
+        <div class="text-center mt-3">
+            <a href="{{ url_for('index') }}" class="text-muted">
+                <i class="fas fa-arrow-left"></i> Tilbake til hovedsiden
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function showFileInfo(input) {
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+        const fileSize = document.getElementById('file-size');
+        
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            fileInfo.style.display = 'block';
+            
+            // Show warning for large files
+            if (file.size > 5 * 1024 * 1024) { // 5MB
+                fileInfo.innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        ${file.name} (${formatFileSize(file.size)}) - Stor fil, kan ta tid å laste opp
+                    </div>
+                `;
+            }
+        } else {
+            fileInfo.style.display = 'none';
+        }
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Handle form submission with loading states
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        const name = document.getElementById('name').value.trim();
+        if (name.length < 2) {
+            e.preventDefault();
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = document.getElementById('submitBtn');
+        const submitLoading = document.getElementById('submit-loading');
+        const uploadProgress = document.getElementById('upload-progress');
+        const audioFile = document.getElementById('audio_file').files[0];
+        
+        submitBtn.style.display = 'none';
+        submitLoading.style.display = 'block';
+        
+        // Show progress bar if file is being uploaded
+        if (audioFile) {
+            uploadProgress.style.display = 'block';
+            simulateProgress();
+        }
+    });
+    
+    function simulateProgress() {
+        const progressBar = document.getElementById('progress-bar');
+        let width = 0;
+        const interval = setInterval(() => {
+            if (width >= 90) {
+                clearInterval(interval);
+                return;
+            }
+            width += Math.random() * 15;
+            if (width > 90) width = 90;
+            progressBar.style.width = width + '%';
+        }, 200);
+    }
+
+    // File upload feedback (legacy support)
+    document.getElementById('audio_file').addEventListener('change', function(e) {
+        showFileInfo(this);
+    });
+</script>
+{% endblock %}

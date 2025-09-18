@@ -1,0 +1,686 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - RFID Scoreboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Coffee Leaderboard -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100" id="coffee-leaderboard">
+            <div class="card-header">
+                <i class="fas fa-coffee"></i> Kaffe Leaderboard
+            </div>
+            <div class="card-body p-0">
+                {% if coffee %}
+                    {% for name, count in coffee %}
+                        <div class="leaderboard-item">
+                            <div class="rank {{ 'gold' if loop.index == 1 else 'silver' if loop.index == 2 else 'bronze' if loop.index == 3 else '' }}">
+                                #{{ loop.index }}
+                            </div>
+                            <div class="user-name">{{ name }}</div>
+                            <div class="score">{{ count }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-data">
+                        <i class="fas fa-coffee fa-3x mb-3 text-muted"></i>
+                        <p>Ingen kaffe registrert ennå</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Dishwasher Leaderboard -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100" id="dishwasher-leaderboard">
+            <div class="card-header">
+                <i class="fas fa-utensils"></i> Oppvaskmaskin Leaderboard
+            </div>
+            <div class="card-body p-0">
+                {% if dishwasher %}
+                    {% for name, count in dishwasher %}
+                        <div class="leaderboard-item">
+                            <div class="rank {{ 'gold' if loop.index == 1 else 'silver' if loop.index == 2 else 'bronze' if loop.index == 3 else '' }}">
+                                #{{ loop.index }}
+                            </div>
+                            <div class="user-name">{{ name }}</div>
+                            <div class="score">{{ count }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-data">
+                        <i class="fas fa-utensils fa-3x mb-3 text-muted"></i>
+                        <p>Ingen oppvask registrert ennå</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Leaderboard -->
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100" id="attendance-leaderboard">
+            <div class="card-header">
+                <i class="fas fa-clock"></i> Total Tilstedeværelse Leaderboard
+            </div>
+            <div class="card-body p-0">
+                {% if attendance %}
+                    {% for name, duration in attendance %}
+                        <div class="leaderboard-item">
+                            <div class="rank {{ 'gold' if loop.index == 1 else 'silver' if loop.index == 2 else 'bronze' if loop.index == 3 else '' }}">
+                                #{{ loop.index }}
+                            </div>
+                            <div class="user-name">{{ name }}</div>
+                            <div class="score">{{ duration | format_duration }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-data">
+                        <i class="fas fa-clock fa-3x mb-3 text-muted"></i>
+                        <p>Ingen tilstedeværelse registrert ennå</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Make leaderboards fill the screen height */
+    .row {
+        height: calc(100vh - 150px); /* Subtract navbar and padding */
+    }
+    
+    .card.h-100 {
+        height: 100% !important;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .card-body {
+        flex: 1;
+        overflow-y: auto;
+        max-height: calc(100vh - 200px); /* Allow scrolling if content overflows */
+    }
+    
+    .leaderboard-item {
+        border-bottom: 1px solid #dee2e6;
+        min-height: 60px; /* Ensure consistent item height */
+    }
+    
+    .leaderboard-item:last-child {
+        border-bottom: none;
+    }
+    
+    /* Full-Screen Notification Overlay */
+    .notification-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.5s ease-out;
+    }
+    
+    .notification-fullscreen {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 30px;
+        padding: 60px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        max-width: 90vw;
+        max-height: 90vh;
+        position: relative;
+        animation: scaleIn 0.5s ease-out;
+        overflow: hidden;
+    }
+    
+    .notification-fullscreen.coffee {
+        background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);
+    }
+    
+    .notification-fullscreen.dishwasher {
+        background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+    }
+    
+    .notification-fullscreen.checkin {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    }
+    
+    .notification-fullscreen.checkout {
+        background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+    
+    @keyframes scaleOut {
+        from {
+            transform: scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: scale(1.1);
+            opacity: 0;
+        }
+    }
+    
+    .notification-icon-large {
+        font-size: 8rem;
+        margin-bottom: 30px;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        animation: bounceIn 0.8s ease-out 0.2s both;
+    }
+    
+    @keyframes bounceIn {
+        0% {
+            transform: scale(0);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    
+    .notification-user-large {
+        font-size: 4rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        animation: slideInUp 0.6s ease-out 0.4s both;
+    }
+    
+    .notification-action-large {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        animation: slideInUp 0.6s ease-out 0.6s both;
+    }
+    
+    @keyframes slideInUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    .notification-time-large {
+        font-size: 1.5rem;
+        opacity: 0.8;
+        margin-bottom: 40px;
+        animation: slideInUp 0.6s ease-out 0.8s both;
+    }
+    
+    .close-notification-large {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        padding: 15px;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .close-notification-large:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+    }
+    
+    .notification-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.3);
+        width: 100%;
+        animation: shrink 5s linear;
+    }
+    
+    @keyframes shrink {
+        from { width: 100%; }
+        to { width: 0%; }
+    }
+    
+    /* Celebration Effects */
+    .celebration-particle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: celebrateFloat 2s ease-out forwards;
+    }
+    
+    @keyframes celebrateFloat {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-200px) scale(0);
+            opacity: 0;
+        }
+    }
+    
+    /* Connection Status */
+    .connection-status {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        z-index: 1000;
+        transition: opacity 0.3s ease;
+    }
+    
+    .connection-status.connected {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .connection-status.disconnected {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Socket.IO Client -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+<script>
+// WebSocket connection
+const socket = io();
+let connectionStatus = document.createElement('div');
+connectionStatus.className = 'connection-status disconnected';
+connectionStatus.innerHTML = '<i class="fas fa-circle"></i> Kobler til...';
+document.body.appendChild(connectionStatus);
+
+// Connection status handlers
+socket.on('connect', function() {
+    console.log('Connected to WebSocket');
+    connectionStatus.className = 'connection-status connected';
+    connectionStatus.innerHTML = '<i class="fas fa-circle"></i> Tilkoblet';
+    
+    // Hide connection status after 3 seconds
+    setTimeout(() => {
+        connectionStatus.style.opacity = '0';
+    }, 3000);
+});
+
+socket.on('disconnect', function() {
+    console.log('Disconnected from WebSocket');
+    connectionStatus.className = 'connection-status disconnected';
+    connectionStatus.innerHTML = '<i class="fas fa-circle"></i> Frakoblet';
+    connectionStatus.style.opacity = '1';
+});
+
+socket.on('connected', function(data) {
+    console.log('Server says:', data.message);
+});
+
+// Action notification handler
+socket.on('action_notification', function(data) {
+    console.log('Action notification:', data);
+    showActionNotification(data);
+    
+    // Play custom jingle if available
+    if (data.mp3_file) {
+        playUserJingle(data.mp3_file);
+    } else {
+        // Play default notification sound
+        playDefaultSound(data.action_type);
+    }
+    
+    // Track notification time to prevent premature refresh
+    lastNotificationTime = Date.now();
+    
+    // Update leaderboards without full page refresh after notification display
+    setTimeout(() => {
+        updateLeaderboards();
+    }, 6000);
+});
+
+// Function to update leaderboards via AJAX
+function updateLeaderboards() {
+    console.log('Updating leaderboards...');
+    
+    fetch('/api/leaderboards')
+        .then(response => response.json())
+        .then(data => {
+            updateCoffeeLeaderboard(data.coffee);
+            updateDishwasherLeaderboard(data.dishwasher);
+            updateAttendanceLeaderboard(data.attendance);
+        })
+        .catch(error => {
+            console.error('Error updating leaderboards:', error);
+            // Fallback to full page refresh if AJAX fails
+            location.reload();
+        });
+}
+
+// Update coffee leaderboard
+function updateCoffeeLeaderboard(coffeeData) {
+    const coffeeBody = document.querySelector('#coffee-leaderboard .card-body');
+    if (!coffeeBody) return;
+    
+    if (coffeeData && coffeeData.length > 0) {
+        let html = '';
+        coffeeData.forEach((item, index) => {
+            const [name, count] = item;
+            const rankClass = index === 0 ? 'gold' : (index === 1 ? 'silver' : (index === 2 ? 'bronze' : ''));
+            html += `
+                <div class="leaderboard-item">
+                    <div class="rank ${rankClass}">#${index + 1}</div>
+                    <div class="user-name">${name}</div>
+                    <div class="score">${count}</div>
+                </div>
+            `;
+        });
+        coffeeBody.innerHTML = html;
+    } else {
+        coffeeBody.innerHTML = `
+            <div class="no-data">
+                <i class="fas fa-coffee fa-3x mb-3 text-muted"></i>
+                <p>Ingen kaffe registrert ennå</p>
+            </div>
+        `;
+    }
+}
+
+// Update dishwasher leaderboard
+function updateDishwasherLeaderboard(dishwasherData) {
+    const dishwasherBody = document.querySelector('#dishwasher-leaderboard .card-body');
+    if (!dishwasherBody) return;
+    
+    if (dishwasherData && dishwasherData.length > 0) {
+        let html = '';
+        dishwasherData.forEach((item, index) => {
+            const [name, count] = item;
+            const rankClass = index === 0 ? 'gold' : (index === 1 ? 'silver' : (index === 2 ? 'bronze' : ''));
+            html += `
+                <div class="leaderboard-item">
+                    <div class="rank ${rankClass}">#${index + 1}</div>
+                    <div class="user-name">${name}</div>
+                    <div class="score">${count}</div>
+                </div>
+            `;
+        });
+        dishwasherBody.innerHTML = html;
+    } else {
+        dishwasherBody.innerHTML = `
+            <div class="no-data">
+                <i class="fas fa-utensils fa-3x mb-3 text-muted"></i>
+                <p>Ingen oppvaskmaskin registrert ennå</p>
+            </div>
+        `;
+    }
+}
+
+// Update attendance leaderboard
+function updateAttendanceLeaderboard(attendanceData) {
+    const attendanceBody = document.querySelector('#attendance-leaderboard .card-body');
+    if (!attendanceBody) return;
+    
+    if (attendanceData && attendanceData.length > 0) {
+        let html = '';
+        attendanceData.forEach((item, index) => {
+            const [name, duration] = item;
+            const rankClass = index === 0 ? 'gold' : (index === 1 ? 'silver' : (index === 2 ? 'bronze' : ''));
+            html += `
+                <div class="leaderboard-item">
+                    <div class="rank ${rankClass}">#${index + 1}</div>
+                    <div class="user-name">${name}</div>
+                    <div class="score">${duration}</div>
+                </div>
+            `;
+        });
+        attendanceBody.innerHTML = html;
+    } else {
+        attendanceBody.innerHTML = `
+            <div class="no-data">
+                <i class="fas fa-clock fa-3x mb-3 text-muted"></i>
+                <p>Ingen tilstedeværelse registrert ennå</p>
+            </div>
+        `;
+    }
+}
+
+function showActionNotification(data) {
+    // Create full-screen overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'notification-overlay';
+    
+    // Create main notification container
+    const notification = document.createElement('div');
+    notification.className = `notification-fullscreen ${data.action_type}`;
+    
+    // Create celebration particles
+    const particles = createCelebrationParticles();
+    
+    notification.innerHTML = `
+        <button class="close-notification-large" onclick="closeFullscreenNotification(this)">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="notification-icon-large">
+            <i class="${data.action_icon}"></i>
+        </div>
+        <div class="notification-user-large">${data.user_name}</div>
+        <div class="notification-action-large">har ${data.action_text}!</div>
+        <div class="notification-time-large">${data.timestamp}</div>
+        <div class="notification-progress"></div>
+        ${particles}
+    `;
+    
+    overlay.appendChild(notification);
+    document.body.appendChild(overlay);
+    
+    // Prevent scrolling when notification is shown
+    document.body.style.overflow = 'hidden';
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (overlay.parentNode) {
+            closeFullscreenNotification(overlay.querySelector('.close-notification-large'));
+        }
+    }, 5000);
+}
+
+function createCelebrationParticles() {
+    let particlesHtml = '';
+    for (let i = 0; i < 20; i++) {
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1;
+        const duration = 2 + Math.random() * 2;
+        
+        particlesHtml += `
+            <div class="celebration-particle" style="
+                left: ${left}%;
+                bottom: 20px;
+                animation-delay: ${delay}s;
+                animation-duration: ${duration}s;
+            "></div>
+        `;
+    }
+    return particlesHtml;
+}
+
+function closeFullscreenNotification(button) {
+    const overlay = button.closest('.notification-overlay');
+    const notification = overlay.querySelector('.notification-fullscreen');
+    
+    // Animate out
+    overlay.style.animation = 'fadeOut 0.3s ease-in';
+    notification.style.animation = 'scaleOut 0.3s ease-in';
+    
+    setTimeout(() => {
+        if (overlay.parentNode) {
+            overlay.parentNode.removeChild(overlay);
+            // Restore scrolling
+            document.body.style.overflow = 'auto';
+        }
+    }, 300);
+}
+
+function closeNotification(button) {
+    // Legacy function for compatibility
+    closeFullscreenNotification(button);
+}
+
+function playUserJingle(filename) {
+    const audio = new Audio(`/uploads/${filename}`);
+    audio.volume = 0.7;
+    audio.play().catch(e => {
+        console.log('Could not play user jingle:', e);
+        // Fallback to default sound
+        playDefaultSound('success');
+    });
+}
+
+function playDefaultSound(actionType) {
+    // Create different tones for different actions
+    const context = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = context.createOscillator();
+    const gainNode = context.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(context.destination);
+    
+    // Different frequencies for different actions
+    const frequencies = {
+        'coffee': 523.25,    // C5
+        'dishwasher': 659.25, // E5
+        'checkin': 783.99,   // G5
+        'checkout': 392.00,  // G4
+        'success': 659.25    // E5
+    };
+    
+    oscillator.frequency.setValueAtTime(frequencies[actionType] || frequencies.success, context.currentTime);
+    oscillator.type = 'sine';
+    
+    gainNode.gain.setValueAtTime(0.3, context.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.5);
+    
+    oscillator.start(context.currentTime);
+    oscillator.stop(context.currentTime + 0.5);
+}
+
+// Auto-refresh leaderboards every 30 seconds (but only if no recent notifications)
+let lastNotificationTime = 0;
+setInterval(function() {
+    // Only refresh if no notification in the last 15 seconds (increased from 10)
+    if (Date.now() - lastNotificationTime > 15000) {
+        location.reload();
+    }
+}, 30000);
+
+// Separate refresh for attendance leaderboard every minute to show live total time
+setInterval(function() {
+    // Only refresh attendance if no notification in the last 15 seconds
+    if (Date.now() - lastNotificationTime > 15000) {
+        updateAttendanceLeaderboard();
+    }
+}, 60000);
+
+// Function to update only attendance leaderboard
+function updateAttendanceLeaderboard() {
+    fetch('/api/leaderboards')
+        .then(response => response.json())
+        .then(data => {
+            updateAttendanceLeaderboardDisplay(data.attendance);
+        })
+        .catch(error => {
+            console.error('Error updating attendance leaderboard:', error);
+        });
+}
+
+// Update attendance leaderboard display (separate from the main function)
+function updateAttendanceLeaderboardDisplay(attendanceData) {
+    const attendanceBody = document.querySelector('#attendance-leaderboard .card-body');
+    if (!attendanceBody) return;
+    
+    if (attendanceData && attendanceData.length > 0) {
+        let html = '';
+        attendanceData.forEach((item, index) => {
+            const [name, duration] = item;
+            const rankClass = index === 0 ? 'gold' : (index === 1 ? 'silver' : (index === 2 ? 'bronze' : ''));
+            html += `
+                <div class="leaderboard-item">
+                    <div class="rank ${rankClass}">#${index + 1}</div>
+                    <div class="user-name">${name}</div>
+                    <div class="score">${duration}</div>
+                </div>
+            `;
+        });
+        attendanceBody.innerHTML = html;
+    } else {
+        attendanceBody.innerHTML = `
+            <div class="no-data">
+                <i class="fas fa-clock fa-3x mb-3 text-muted"></i>
+                <p>Ingen tilstedeværelse registrert</p>
+            </div>
+        `;
+    }
+}
+
+// Track notification times - moved to prevent duplicate declaration
+// (notification time tracking is now handled in the action_notification handler above)
+
+// Auto-refresh registration status every 2 seconds if registration is active
+{% if registration_status %}
+setInterval(function() {
+    location.reload();
+}, 2000);
+{% endif %}
+</script>
+{% endblock %}
