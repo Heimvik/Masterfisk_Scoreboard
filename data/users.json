@@ -64,5 +64,11 @@
     "name": "Mads",
     "registered_at": "2025-09-18T10:06:44.868130",
     "mp3_file": null
+  },
+  "0331179486": {
+    "card_id": "0331179486",
+    "name": "Adrian",
+    "registered_at": "2025-09-18T10:40:49.426139",
+    "mp3_file": "Adrian_1758184844.mp3"
   }
 }
